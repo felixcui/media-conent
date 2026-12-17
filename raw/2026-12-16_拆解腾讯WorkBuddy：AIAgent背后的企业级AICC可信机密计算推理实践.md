@@ -445,6 +445,14 @@ AICC 验收记录
 
 很多团队不是不想用 AI，而是不敢把真正有价值的数据交给 AI。AICC、DLP、沙箱、审计这些能力叠在一起，解决的是“敢不敢用”的问题。只有敢把核心业务交给 AI，提效才会真正发生，企业也才能从“敢用”走向“放心用”。
 
+## 补充：2026-12-17 重发版（腾讯云开发者）新增的实操细节
+
+同一作者孔德远、同一产品，正文主体与本文重合约九成，此版只多出几处落地细节，补记于此：
+
+- **入口**：WorkBuddy 客户端输入框右下角「模型名称」→ 选带 AICC 后缀的模型（文中示例 GLM-5.2 AICC）；内部验证入口 https://token.woa.com 看详细使用记录，对外验收可配合控制台辅助测试。
+- **三条反模式**：① 所有任务固定用一个模型，不分敏感度；② 用了 AICC 就把生产 API Key 直接贴进对话——正确做法是让 DLP 识别为敏感信息、以占位符进入上下文，执行工具时才在本地临时解密；③ 全员开放全部模型、靠员工自觉选择——财务/法务/核心研发开放并推荐 AICC，其他部门按任务敏感度选。
+- **验收记录模板**：时间 / 组织与账号 / 模型 / 详细使用记录（提问为密文，附截图）/ 结论。
+
 ![](https://mmbiz.qpic.cn/sz_mmbiz_gif/j3gficicyOvasVeMDmWoZ2zyN8iaSc6XWYj79H3xfgvsqK9TDxOBlcUa6W0EE5KBdxacd2Ql6QBmuhBJKIUS4PSZQ/640?wx_fmt=gif&from=appmsg) ![](https://mmbiz.qpic.cn/sz_mmbiz_gif/j3gficicyOvasVeMDmWoZ2zyN8iaSc6XWYjZ7Hx6Udjjk2BGLzC9ahJq7ibxDd1RGA0c9NYZc1husEsvb3tY4FcWPQ/640?wx_fmt=gif&from=appmsg)
 
 不喜欢
