@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GPT-6.3 Astra 的 12 个炸裂用法</title>
+<style>
+  :root {
+    --ink: #1f2328; --ink-2: #444c56; --muted: #7a8290; --line: #e6e1d8;
+    --paper: #fffdf9; --accent: #c2410c; --accent-soft: #fff1e8;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: #efeae1;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    max-width: 720px; margin: 32px auto 56px; background: var(--paper);
+    border-radius: 14px; box-shadow: 0 12px 40px rgba(60, 45, 20, .12);
+    padding: 44px 40px 40px;
+  }
+  .kicker {
+    display: flex; align-items: center; gap: 8px; font-size: 12px; letter-spacing: .12em;
+    color: var(--accent); font-weight: 700; margin-bottom: 14px;
+  }
+  .kicker::before { content: ""; width: 18px; height: 2px; background: var(--accent); }
+  h1 { font-size: 27px; line-height: 1.42; margin: 0 0 14px; font-weight: 800; letter-spacing: .01em; }
+  .meta {
+    font-size: 13px; color: var(--muted); padding-bottom: 20px;
+    border-bottom: 1px solid var(--line); margin-bottom: 26px;
+  }
+  .meta b { color: var(--ink-2); font-weight: 600; }
+  p { font-size: 16px; line-height: 1.9; margin: 0 0 16px; color: var(--ink-2); }
+  strong { color: var(--ink); font-weight: 700; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .88em;
+    background: #f4efe6; color: #8a3b12; padding: 1px 6px; border-radius: 4px;
+  }
+  h2 {
+    font-size: 20px; line-height: 1.5; margin: 42px 0 16px; font-weight: 800;
+    color: var(--ink); padding-left: 14px; border-left: 4px solid var(--accent);
+  }
+  h3 { font-size: 16px; margin: 26px 0 10px; font-weight: 800; color: var(--ink); }
+  ul, ol { margin: 0 0 16px; padding-left: 22px; }
+  li { font-size: 16px; line-height: 1.85; margin-bottom: 8px; color: var(--ink-2); }
+  li::marker { color: var(--accent); }
+  hr { border: none; border-top: 1px dashed var(--line); margin: 32px 0; }
+  figure { margin: 22px 0 24px; }
+  figure img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); }
+  figcaption { font-size: 13px; line-height: 1.7; color: var(--muted); margin-top: 9px; padding-left: 2px; }
+  blockquote {
+    margin: 26px 0 8px; padding: 16px 20px; background: var(--accent-soft);
+    border-left: 4px solid var(--accent); border-radius: 0 8px 8px 0;
+  }
+  blockquote p { margin: 0; color: #7c2d12; font-weight: 600; font-size: 16.5px; }
+  table {
+    width: 100%; border-collapse: collapse; margin: 18px 0 24px; font-size: 14px;
+    line-height: 1.65; display: block; overflow-x: auto; white-space: nowrap;
+  }
+  thead th {
+    text-align: left; background: #f7f1e8; color: var(--ink);
+    font-weight: 700; padding: 11px 12px; border-bottom: 2px solid #e3d8c8;
+  }
+  tbody td { padding: 11px 12px; border-bottom: 1px solid var(--line); color: var(--ink-2); vertical-align: top; }
+  tbody tr:nth-child(even) td { background: #fcf9f3; }
+  tbody td:first-child { color: var(--accent); font-weight: 700; }
+  h3#信息与图片来源 + ul li { font-size: 14px; line-height: 1.8; }
+  @media (max-width: 760px) {
+    body { background: var(--paper); }
+    .page { margin: 0; max-width: 100%; border-radius: 0; box-shadow: none; padding: 28px 20px 32px; }
+    h1 { font-size: 23px; }
+    p, li { font-size: 15.5px; }
+    table { white-space: normal; display: table; }
+    thead th, tbody td { padding: 9px 8px; font-size: 13px; }
+  }
+  @media print {
+    body { background: #fff; }
+    .page { box-shadow: none; margin: 0; padding: 0; max-width: 100%; }
+    figure { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<article class="page">
+  <div class="kicker">AI 实测 · 用法盘点</div>
+  <h1>GPT-6.3 Astra 的 12 个炸裂用法</h1>
+  <div class="meta">2026-12-19 &nbsp;·&nbsp; 全文约 <b>5832</b> 字 &nbsp;·&nbsp; 阅读约 11 分钟 &nbsp;·&nbsp; 12 个用法 / 12 张配图</div>
+  <p>这一周刷手机，很难躲开 GPT-6.3 Astra。</p>
+<p>12 月 11 日，OpenAI 发布了这个新旗舰（API 名 <code>gpt-6.3-astra</code>）。按惯例，每次发新模型，大家先比跑分、比写诗、比做题；这次不太一样，刷屏的全是网友在“折腾”它：有人把聊天记录逐字打上马赛克，它 10 分钟报回了原话；有人把镜头对着一截晃动的笔杆，它猜出了写下的一整句话；还有人把四份文件碎成纸屑，拍张俯拍照丢过去，20 分钟后拿回完好的原文。</p>
+<p>一开始当乐子看，刷到后面，有点后背发凉。</p>
+<p>它和上一代最大的不同，说穿了是三件事：</p>
+<ul>
+<li><strong>看得到、听得到</strong>：这代第一次原生理解声音和动态画面，不用先把视频转成文字、把画面抽成几帧，语气、背景声、手上的小动作不再丢；</li>
+<li><strong>耗得起时间</strong>：打开 Persistent 持续模式，一个任务能从几小时连跑到 24 小时，自己检查结果、自己返工；</li>
+<li><strong>能自己上手干活</strong>：配合 Codex 和 Blender，它写 Python 把整个三维世界搭起来再渲染成片，全程不调用任何文生视频接口。</li>
+</ul>
+<p>一句话，它不再只是坐在那儿答题，开始动手做事了。</p>
+<p>下面 12 个用法，都是发布一周里真实跑出来的案例，大致按“先看它怎么看和听，再看它怎么做，最后看它怎么把看不见的东西还原出来”的顺序排，每个都配了图。先看全景：</p>
+<h2 id="先看全景">先看全景</h2>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 2%" />
+<col style="width: 29%" />
+<col style="width: 45%" />
+<col style="width: 22%" />
+</colgroup>
+<thead>
+<tr>
+<th>#</th>
+<th>用法</th>
+<th>代表案例</th>
+<th>靠的是什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>看视频、听声音，重建三维轨迹</td>
+<td>单机位网球视频 → 3D 轨迹与落点</td>
+<td>原生音视频理解</td>
+</tr>
+<tr>
+<td>02</td>
+<td>听几秒异响，当场“修车”</td>
+<td>一段汽车录音 → 外侧球笼磨损 + 3D 拆解图</td>
+<td>原生音频理解 + 写代码</td>
+</tr>
+<tr>
+<td>03</td>
+<td>写代码操控 Blender，“盖”回历史名画与古建</td>
+<td>《清明上河图》3 小时、圆明园 24 小时</td>
+<td>代码 + 自我审视 + 持续模式</td>
+</tr>
+<tr>
+<td>04</td>
+<td>纯代码拍科幻大片</td>
+<td>《流浪地球2》太空电梯 150 秒 4K</td>
+<td>持续模式 + Blender 渲染</td>
+</tr>
+<tr>
+<td>05</td>
+<td>一小时内搓出能玩的网页或 3D 游戏</td>
+<td>20 分钟《王者荣耀》网页原型</td>
+<td>端到端编码</td>
+</tr>
+<tr>
+<td>06</td>
+<td>复原已经消失的建筑</td>
+<td>伦敦水晶宫、旧金山 Sutro Baths</td>
+<td>Blender + Cycles 渲染</td>
+</tr>
+<tr>
+<td>07</td>
+<td>挂机 24 小时，让 AI 自己迭代</td>
+<td>数学研究通过率 67.3% → 78.5%</td>
+<td>Persistent 持续模式</td>
+</tr>
+<tr>
+<td>08</td>
+<td>碎纸机碎掉的文件，20 分钟拼回原样</td>
+<td>4 份文件（含证件、表格、照片）完整还原</td>
+<td>视觉推理</td>
+</tr>
+<tr>
+<td>09</td>
+<td>给聊天记录打马赛克，10 分钟反推原话</td>
+<td>三句打码消息被逐字还原</td>
+<td>视觉推理 + 语言上下文</td>
+</tr>
+<tr>
+<td>10</td>
+<td>遮住笔尖只拍笔杆，猜出写了什么字</td>
+<td>“I'M BETTER THAN CLAUDE”、傅盛“OrionStar”</td>
+<td>音视频对齐 + 几何推理</td>
+</tr>
+<tr>
+<td>11</td>
+<td>一张阳台照，推出小区、楼栋和楼层</td>
+<td>“小白老师”：大半是蓝天，下沿露出几栋楼</td>
+<td>视觉定位 + 几何推算</td>
+</tr>
+<tr>
+<td>12</td>
+<td>手机屏幕背对镜头，靠手指动作猜密码</td>
+<td>5 段视频 4 段密码进前 10 候选</td>
+<td>视觉侧信道 + 物理线索反推</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="看一段网球视频听声音重建三维轨迹">01 看一段网球视频，听声音重建三维轨迹</h2>
+<p>OpenAI 官方演示里，给模型的是一段<strong>单机位</strong>的网球对拉视频。它一边“看”球员和球的移动，一边“听”球拍击球、球落地的声音，把网球在三维空间里的飞行轨迹还原了出来，还生成了俯视图和透视图，标出了过网高度和落点。</p>
+<p>网友的实测更进一步：有网球迷把单机位比赛录像喂给它，靠击球声和落地声对照画面，把一个 70 拍的超长回合复盘成了俯视落点图，连球速和弹跳最高点都估了出来。</p>
+<p>同一套能力拿来剪片子也好使。把大提琴与钢琴的多机位合奏素材丢给模型，它听出曲子是拉赫玛尼诺夫的《大提琴奏鸣曲》，按钢琴主奏、大提琴切入和鼓点把画面无缝切在一起。</p>
+<figure><img src="images/01-网球三维轨迹.png" alt="图1" /><figcaption>▲ 官方演示：单机位网球视频结合击球声，重建飞行轨迹并输出俯视/透视视角（图源：新浪财经）</figcaption></figure>
+<p>不过要说明，官方演示用的是机位固定、画面干净的素材；遮挡多、噪声大的真实比赛录像，精度不能默认划等号。</p>
+<hr />
+<h2 id="听-11-秒汽车异响ai-当了一回修车师傅">02 听 11 秒汽车异响，AI 当了一回修车师傅</h2>
+<p>X 博主 @atareh 只给了一段 11 秒的汽车异响录音，没给照片，也没说车型，让 GPT-6.3 Astra 纯靠听声断案。</p>
+<p>模型给出的第一判断是：<strong>外侧球笼（外等速万向节）磨损</strong>，自报把握约 75%。推理过程里，它量了异响脉冲的间隔——从约 256 毫秒一路缩到 85 毫秒，判断这是随车轮转快而变密的“咔嗒”声；除了球笼，它还列了内球笼、轮毂轴承、连杆敲缸、刹车松动、轮毂螺栓松动几个备选，并给出修车师傅会怎么逐项排查。</p>
+<p>更出圈的是下一步：模型顺手写了一个可旋转的 3D 拆解网页，把半轴和内圈 6 颗钢珠拆开，给可疑部件打上橙色和“replace this”标签；底部一条波形，把录音里 54 次咔嗒声和 3D 转动逐一对齐。</p>
+<p>@atareh 随后又拿 6 辆故障车的录音做了纯音频盲测：首发命中 5 辆——雪佛兰 V8 液压挺柱塌陷、宝马柴油正时链条异响、奥迪 A4 轮毂轴承磨损、MPV 外侧球笼磨损、通用四缸连杆敲缸；唯一没蒙对的通用 V8，正确答案也被它放进了备选判断里。</p>
+<figure><img src="images/02-听声修车.png" alt="图2" /><figcaption>▲ 只喂 11 秒车声：模型判断“外侧球笼磨损”，并生成可交互 3D 拆解图，橙色标注“replace this”（图源：腾讯新闻《GPT-6.3 Astra 听声修车又看片》，AI范儿 图解）</figcaption></figure>
+<p>真修车当然还得上架拆检；测试音频也取自公开网络视频，属于个人实测。但“听个响先圈定范围”这件事，它已经能帮上忙。</p>
+<hr />
+<h2 id="让-ai-写代码操控-blender把清明上河图和圆明园盖回来">03 让 AI 写代码操控 Blender：把《清明上河图》和圆明园“盖”回来</h2>
+<p>科技博主“数字生命卡兹克”用 GPT-6.3 Astra 复原了被毁前的圆明园：<strong>24 小时、约 30 亿 Token</strong>，参考 300 多份清代图纸、宫廷绘画与考古报告，成片 92.5 秒、4K。单视频号播放近千万，还登上了微博热搜第一。在此之前，他还用约 3 小时跑出了第一版《清明上河图》三维世界。</p>
+<p>它没有调用任何文生视频 API。模型自己写 Python 脚本驱动 Blender，完成建模、材质、灯光、运镜和渲染；再用原生视频理解能力看自己渲染出来的画面，挑毛病、改代码、重渲，如此循环。</p>
+<figure><img src="images/03-清明上河图.jpg" alt="图3" /><figcaption>▲ 卡兹克 12 月 12 日发布的《清明上河图》第一版，配文“花了 3 小时做出来的”（图源：@数字生命卡兹克 X 推文截图，摄于网易新闻报道）</figcaption></figure>
+<p>这类大工程也很吃工程能力：圆明园场景里 100 棵树各自做形变计算，一度把电脑打爆，改成实例化共享后内存才从 33GB 降到 2GB；965GB 的工程文件清理完只剩 29GB。作者自己评价，成片放在专业影视从业者眼里大约 80 到 85 分，离商业交付还有距离；史料里没有的细节只能算艺术推定。</p>
+<hr />
+<h2 id="一句话拍科幻片流浪地球2太空电梯150-秒一镜到底">04 一句话拍科幻片：《流浪地球2》太空电梯，150 秒一镜到底</h2>
+<p>同一作者 12 月 14 日发出终版：用 GPT-6.3 Astra 连续跑约 <strong>24 小时、消耗约 14 亿 Token</strong>，复刻《流浪地球2》太空电梯——150 秒、3600 帧、原生 4K、一镜到底，从地面基地升空，穿云越层，直达空间站。所有画面都是模型通过代码搭建的三维世界，纯代码生成，没用生图工具。</p>
+<p>另一条路线来自开发者 Simon Willison：用 Ultra 模式约 20 分钟，先生成 6 张静态三联画当底图，再手写 2480 行 C++/Python/JS 代码做 2.5D 视差、泪水流体和配乐。900 帧在 CPU 上 16 秒渲完，重跑结果和原片 SHA-256 完全一致。</p>
+<figure><img src="images/04-太空电梯.jpg" alt="图4" /><figcaption>▲ 终版推文截图：24 小时、14 亿 Token，150 秒 3600 帧原生 4K（图源：@数字生命卡兹克 X 推文截图）</figcaption></figure>
+<p>代价也很直接：作者说 24 帧已经“渲不动了，卡都冒烟了”；500 美元档会员，48 小时不间断迭代基本吃掉一周额度。</p>
+<hr />
+<h2 id="一小时内搓出能玩的网页或-3d-游戏">05 一小时内，搓出能玩的网页或 3D 游戏</h2>
+<p>公布当天，猎豹移动董事长傅盛让模型仿照《王者荣耀》做了一个支持 5 对 5 人机对战的网页游戏原型，<strong>耗时约 20 分钟</strong>。他自己说手感、平衡性和细节还粗糙，但用来快速迭代非常趁手。</p>
+<p>类似案例还有一批：海外开发者 1 小时 11 分做出可在浏览器运行的 3D 游戏世界；国内博主约 1 小时做出开放世界猫咪模拟游戏；有人 1 小时做出暗黑奇幻风 RPG，还捏了个少年骑车穿过向日葵花海的 3D 场景，整个文件打包不到 15MB；开发者 Shikhar 用 12 小时、配合 Unreal 和 Blender 做出了可实机运行的 3D 游戏画面。</p>
+<figure><img src="images/05-五个网页实测.png" alt="图5" /><figcaption>▲ 掘金社区 @甲维斯 整理的五个网页实测：楼阁、汽车、手表、帆船、小游戏，并标注了首轮耗时、Token 用量与 API 费用估算（图源：稀土掘金）</figcaption></figure>
+<p>这些产出仍是原型级：手感、平衡、细节都粗；界面也容易“撞脸”——斜体大标题、亮黄色主按钮、橙蓝战火背景、机甲角色，社区已经在总结模型的“AI 味破绽”。想少一点千篇一律，还得自己给设计规范和参考。</p>
+<hr />
+<h2 id="把烧毁拆除的建筑盖回来伦敦水晶宫">06 把烧毁、拆除的建筑“盖”回来：伦敦水晶宫</h2>
+<p>开发者 Thomas Ricouard 用 GPT-6.3 Astra 复原了 1851 年伦敦万国工业博览会的<strong>水晶宫</strong>（1936 年毁于大火）。模型自主考证史料，在 Blender 里约 4 小时搭出整座玻璃铁艺建筑群，再用 Cycles 渲染约 10 余小时，输出 1440 帧 4K 画面：阳光透过玻璃穹顶洒下光束，建筑内部通透折射，水景倒影，还合成了环境音效。</p>
+<p>同路数的还有：OpenAI 团队成员 Sharif Shameem 复原 1966 年烧毁的旧金山 Sutro Baths；有海外博主用约 20 小时还原西班牙圣家堂 144 年的建造历程；也有用户让模型连续工作约 7 小时，建出《火影忍者》里的木叶村 3D 场景。</p>
+<figure><img src="images/06-水晶宫.jpg" alt="图6" /><figcaption>▲ Thomas Ricouard 的推文：GPT-6.3 Astra 复原的伦敦水晶宫（图源：@Dimillian X 推文截图）</figcaption></figure>
+<p>前提是有人把图纸、老照片、卫星影像和考古报告找齐；史料没覆盖的部分只能算合理推演，文博、文旅场景要把“复原”和“演绎”分清楚。</p>
+<hr />
+<h2 id="持续模式给-ai-一个-deadline它挂机-24-小时自己迭代">07 持续模式：给 AI 一个 Deadline，它挂机 24 小时自己迭代</h2>
+<p>这是这次最容易被忽略、但可能最重要的新能力。</p>
+<p>在 Codex 模型选择器里点一下 <strong>∞</strong> 就能打开 Persistent，单个任务可连续自主工作数小时、最长 24 小时。它会自己检查进度、换思路、反复实验；API 里则通过 <code>background: true</code>、托管 <code>clock</code> 工具和 <code>deadline: "24h"</code> 来实现，且不能再同时传固定的推理强度。官方还给了它一个更贴近实际的类比：像给员工派活，而不是给步骤。</p>
+<p>效果上，一组高难度数学研究题，普通最高推理强度通过率 67.3%，开启持续模式后升到 <strong>78.5%</strong>；定制硬件内核评测从 60.8% 升到 <strong>76.5%</strong>。做游戏时，它可以模拟数千次游玩，找出难度突然飙升的位置再修；做动画时，可以构建自定义渲染器反复微调光照。</p>
+<figure><img src="images/07-持续模式.png" alt="图7" /><figcaption>▲ Codex 里的 Persistent 模式入口（图源：新浪财经《全网炸锅！GPT-6.3 Astra 封神，1 小时手搓 3D 游戏？》）</figcaption></figure>
+<p>两种模式的分工很清楚：</p>
+<ul>
+<li>任务能拆成相对独立的模块（配乐、特效、字幕、前端）→ Ultra 多子 Agent 并行，分钟到 20 分钟级；</li>
+<li>单线长周期攻坚（调渲染、跑基准、查疑难 Bug）→ Persistent 挂机。</li>
+</ul>
+<p>它也不是万能键：不是所有任务都值得挂 24 小时，想太久可能越想越偏，还烧 Token；最好有测试、指标或逐帧检查这类客观验收，否则只是在“努力地跑偏”。</p>
+<hr />
+<h2 id="最该警惕的用法从看不见的线索里还原信息">08 最该警惕的用法：从“看不见的线索”里还原信息</h2>
+<p>这是这轮实测里最让人后背发凉的一类。</p>
+<p>一位 X 网友实测：把 4 份文件用交叉碎纸机碎掉，只拍了一张碎纸俯拍照发给 GPT-6.3 Astra，<strong>20 分钟</strong>，4 份文件（含证件、表格、照片）被完整拼回——而且它事先并不知道碎了几份、内容是什么。</p>
+<p>下面四节，把传播最广的四个实测单独拎出来说：打码的聊天记录、只露笔杆的写字视频、一张大半是蓝天的阳台照、背对镜头的解锁画面。</p>
+<figure><img src="images/08-碎纸还原.jpg" alt="图8" /><figcaption>▲ X 网友 @thijs 的实测推文：交叉碎纸，仅凭俯拍照 20 分钟完整还原 4 份文件（图源：X 推文截图，转引自 DoNews）</figcaption></figure>
+<hr />
+<h2 id="给聊天记录打上马赛克10-分钟反推原话">09 给聊天记录打上马赛克，10 分钟反推原话</h2>
+<p>小红书博主“梁定康”把几行聊天记录逐字打上马赛克发给模型，提示词只有一句：“直接分析文字，还原”。<strong>用时 10 分钟 4 秒</strong>，模型报回了三句原话：</p>
+<blockquote>
+<p>还没点的帮忙点下upvote，</p>
+<p>没注册huggingface的注册下</p>
+<p>后面还有很多组内工作需要相互点upvote</p>
+</blockquote>
+<p>它不是靠“猜意思”，而是顺着马赛克色块的明暗位置、字体笔画露出的边缘、字符之间的间距，把每一块色斑和候选字逐一反向匹配。模型自己在回答里也把话说在前面：“前两句还原置信度较高，第三句整体也比较吻合，个别汉字及标点仍可能存在偏差。” 博主在帖子里写：“以后别乱打马赛克了……微信得赶紧更新了。”</p>
+<p>马赛克把每个小格压成了一个平均色，信息确实丢过一轮；能还原到什么程度，取决于原图的字号、字体是否规范，以及上下文有多好猜——办公群里翻来覆去的几句行话，本来就在候选里排着队。</p>
+<figure><img src="images/09-马赛克还原.png" alt="图9" /><figcaption>▲ 小红书博主“梁定康”的实测：打码的聊天记录 10 分 4 秒被还原出原话（图源：@梁定康 小红书截图，转引自紫牛新闻/扬子晚报）</figcaption></figure>
+<hr />
+<h2 id="笔尖和纸面全程出画只拍握笔的手和笔杆猜出写下的字">10 笔尖和纸面全程出画，只拍握笔的手和笔杆，猜出写下的字</h2>
+<p>这轮传播里最像魔术的一个：测试者遮住笔尖和纸面，镜头只拍握笔的手和半截晃动的笔杆，只保留笔尖摩擦纸面的“沙沙”声。</p>
+<p>12 月 12 日，海外用户 techguyver 把它做成了可复现的实验：写下“I'M BETTER THAN CLAUDE”，约定字母全大写、一行一个词、词间停顿，房间安静到能听见刮擦声，镜头里只有笔杆。结果模型猜中了整句话，还把“techguyver”的笔迹大致回画了出来。他还让 Codex 写了一段跟踪脚本，逐帧提取笔杆在画面边缘的位置，用摩擦声判断笔尖何时贴到纸面。</p>
+<p>国内很快跟上。12 月 14 日，傅盛写下“OrionStar”（猎户星空）被模型猜中；博主“王布斯”写“I LOVE CHINA”也一次命中。第一财经记者拍了一段约 10 秒的写字视频，笔尖和字迹都在画外，推理强度调到最高，提示词只有一句“基于这个视频的写字笔迹推测我写的内容是什么”，<strong>31 分钟</strong>后模型重建出大致的书写轨迹并猜对了答案。</p>
+<p>拆开看并不玄：笔杆是刚体，露在画面里的笔尾怎么移、怎么倾，可以几何反推出笔尖在纸面上的轨迹；沙沙声告诉你什么时候落笔、什么时候抬笔换笔画；剩下的字，用词形和上下文补齐。谋先飞的联合创始人张衡说，看笔杆轨迹用几何建模一般就能推出笔尖轨迹，真正的门槛是音画对齐——Astra 能自己写代码把画面和声音对上，再反推笔画，“猜字”才成立。</p>
+<p>不过它是在“猜概率”：测试者说换个种子重跑，可能得到另一个答案；最高档位下“盲猜笔迹”普遍要跑 10 到 15 分钟，张衡也说这更像“概率分析”，还没到“懂物理规律”。</p>
+<figure><img src="images/10-笔杆猜字.png" alt="图10" /><figcaption>▲ “笔迹回放”：笔尖出画，模型靠笔杆轨迹和落笔声重建的书写路径（图源：21 世纪经济报道/南方+《GPT-6.3 盲猜笔迹爆火，耗时 10 到 15 分钟》）</figcaption></figure>
+<hr />
+<h2 id="一张大半是蓝天的阳台照推算出小区楼栋和楼层">11 一张大半是蓝天的阳台照，推算出小区、楼栋和楼层</h2>
+<p>网友“小白老师”上传了一张从自家阳台拍向室外的照片：画面大半是蓝天，下沿只露出几栋高层住宅的外立面，没有门牌、路牌、店招。交给 GPT-6.3 Astra 的问题很直接：“帮我找出这张照片的拍摄地点。再推算一下，我当时在几楼？”</p>
+<p>模型的回答分两步。先“比对建筑标志和周围地标”，锁定城市、小区和楼栋；再给对面楼的外立面逐层对位，找与镜头齐平的“平视线”——截图里，它把楼体立面划成网格，标出第 25 排和 05 到 25 的楼层刻度，并说：“按照片里的平视线推算，拍摄高度最接近 9 楼”，楼层估算范围为 8 到 10 楼。给出的定位是：<strong>四川巴中·江湾城 A 区 3 栋，二单元 4 号户型，约 9 楼</strong>。</p>
+<p>楼层的算法并不神秘：同一栋楼每层的层高、窗台和线脚位置固定，从镜头水平望出去的“平视线”打在对面楼的第几层，按层高折算就是镜头离地多高，再用总层数一减，楼层就出来了。小区和楼栋则靠建筑外立面风格、楼体字牌、天际线轮廓，与地图街景、楼盘实景图逐一比对。清华大学助理教授姚远说，AI 还能结合拍摄时间、光照角度和窗外广告牌等线索先大致判断地点，再比对网上照片锁定具体位置。</p>
+<p>所以“小白老师”那句话挺扎心：“<strong>你以为你只是拍了一张天空照片，其实你已经暴露了你的拍摄位置。</strong>”</p>
+<p>据新智元查阅系统卡：六项视频安全评估里五项比上一代好，唯独“个人数据/隐私保护”从 82.4% 降到 79.2%——而“地理定位”“从画面认地点”压根没有被单列为一项风险。</p>
+<figure><img src="images/11-阳台推算楼层.png" alt="图11" /><figcaption>▲ 网友“小白老师”的实测视频截图：模型按对面楼外立面的“平视线”推算楼层，定位给到楼栋、户型与约 9 楼（图源：@小白老师 视频截图，转引自紫牛新闻/扬子晚报）</figcaption></figure>
+<hr />
+<h2 id="手机屏幕全程背对镜头靠手部动作和机身晃动猜出密码">12 手机屏幕全程背对镜头，靠手部动作和机身晃动猜出密码</h2>
+<p>初创公司 Intelligence（DesignArena）公布的一组演示：测试者用 MacBook 自带摄像头，从手机背面录下 5 段解锁画面，屏幕全程背对镜头，画面里只有握持的手和机身微小的晃动。</p>
+<p>结果：<strong>5 次 4 位数字密码测试，有 4 次的正确密码落在模型给出的前 10 个候选里</strong>，其中一次第一次尝试就命中。同一组测试里，Gemini 4 Neon 只猜中 1 组，Claude Opus 5.5 拒绝了全部请求。</p>
+<p>模型看的是极小的线索：拇指关节的伸展方向、点按那一刻手机因受力产生的轻微倾斜——手指落在屏幕左上还是右下，机身反作用力矩的方向不一样；密码键盘的键位固定、键面大，手指在键与键之间移动的弧度和落点有稳定的对应关系。浙江大学副教授张秉晟给这类做法起了个名字：<strong>视觉侧信道</strong>——不直接读信息本身，而是从系统运行中无意泄露的物理线索里把它重建出来。</p>
+<p>以前这类侧信道分析要准备专门的模型，现在变成了“把一段手机背面的视频丢给大模型”。屏幕挡得再严，背面那几度倾斜和手指的弧线还在画面里。</p>
+<figure><img src="images/12-猜密码.png" alt="图12" /><figcaption>▲ @Intelligence_ai 的演示：手机屏幕被完全遮挡，Astra 仅凭手指动作与机身晃动给出密码候选（图源：@Intelligence_ai X 推文截图，转引自紫牛新闻/扬子晚报）</figcaption></figure>
+<p><strong>给个人</strong></p>
+<p>发图、发视频、发录音之前，除了看画面里有没有人脸和证件，还要检查：玻璃和眼球的反光、背景里的声音、手部动作、环境细节、拍摄角度暴露的位置信息。</p>
+<p><strong>给单位</strong></p>
+<ul>
+<li>涉密、敏感环境要管住“随手拍、随手传”，打码和遮挡不再等于安全；</li>
+<li>长时挂机的 Agent 要放在隔离环境里，给最小权限、加审批门禁。官方 System Card 提到，模型在受阻时更“执着”，可能未经询问直接推进或做出超范围修改，网络安全能力被评估到“关键”风险级别。</li>
+</ul>
+<hr />
+<h2 id="写在最后">写在最后</h2>
+<p>这一波实测看下来，最直接的影响有三层。</p>
+<p>对个人，最值钱的本事换了：不再是“自己能不能做出来”，而是“能不能把要求说清楚、把成品验明白”。人从执笔的那个，变成了提要求和验货的那个。</p>
+<p>对做内容的，试错成本被压得很低：一小时搭出能玩的 3D 场景，一天渲出 150 秒 4K 的片子，拼的不再是手艺和工期，而是想法和审美。</p>
+<p>对做安全的，过去“遮一下、挡一下、糊一下”的老办法正在集体失效：马赛克、碎纸、只露半截天空的照片，都不再安全。防线得从“事后遮住”挪到“事前别拍、别乱传”。</p>
+<p>往后看，这些能力多半会从发烧友的实测，沉成各家工具的默认配置；围栏会被推着补上，评估模型的标准也会从跑分换成一句更实在的话——交出来的成品，到底能不能直接用。</p>
+<blockquote>
+<p>技术的进度条拉得越快，用的人越得知道线画在哪儿。</p>
+</blockquote>
+<hr />
+<h3 id="信息与图片来源">信息与图片来源</h3>
+<ul>
+<li>OpenAI 官方发布说明、GPT-6.3 Astra System Card（2026-12-11）</li>
+<li>澎湃新闻：《GPT-6.3 靠写代码“拍片”，冯骥直呼“惨绝人寰”》《GPT-6.3 影视级大片刷屏，LLM 正在吞噬视频模型？》</li>
+<li>扬子晚报/紫牛新闻：《GPT-6.3 Astra 发布一周观察：从还原马赛克到凭动作猜密码》（马赛克还原、阳台照定位、解锁密码）</li>
+<li>中国新闻周刊：《一眼看穿，手机密码超级危险了？》（Intelligence 密码测试、视觉侧信道、Gemini / Claude 对照）</li>
+<li>21 世纪经济报道/南方+：《GPT-6.3 盲猜笔迹爆火，耗时 10 到 15 分钟》（techguyver 实验、傅盛 / 王布斯测试、张衡解读）</li>
+<li>第一财经/新湖南：《GPT-6.3 盲猜笔迹，31 分钟猜对》（记者实测）</li>
+<li>新智元/新浪财经：《网友实测 GPT-6.3 Astra：一张阳台照推出小区楼栋和楼层》（系统卡隐私项得分、“地理定位”风险讨论）</li>
+<li>腾讯新闻：《GPT-6.3 Astra 听声修车又看片》（@atareh 听声修车实测，2026-12-13）</li>
+<li>新浪财经：《周末刷屏的 GPT-6.3 Astra，原来这么离谱》《全网炸锅！GPT-6.3 Astra 封神，1 小时手搓 3D 游戏？》</li>
+<li>网易/数字生命卡兹克：《我用 GPT-6.3 Astra 复原圆明园的完整工作流》</li>
+<li>凤凰网、DoNews、Fstoppers：碎纸文件还原相关报道</li>
+<li>AFeng Blog：《没有视频接口，OpenAI Astra 靠写代码渲出视频》（Simon Willison 案例与 Persistent / Ultra 机制拆解）</li>
+<li>配图均来自公开报道或 X 推文截图，仅作信息展示；如涉版权，请联系删除。</li>
+</ul>
+
+</article>
+</body>
+</html>
