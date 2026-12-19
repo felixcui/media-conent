@@ -29,7 +29,7 @@
     * 核心内容:  浏览器自动化方案的优缺点，适合使用的场景，agent-browser，playwright-mcp，browser-use，Chrome DevTools MCP， opencli等
     * 状态：done
 * PPT skill梳理
-* 
+
 # 应用
 - AI在辅导孩子学习方面的应用
 	- 
