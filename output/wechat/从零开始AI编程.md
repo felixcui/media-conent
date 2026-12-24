@@ -42,6 +42,7 @@
 如果需要在 Claude Code 里切换模型，可以用 **CC Switch**（https://github.com/farion1231/cc-switch），它支持切换不同的中转站，也支持接入国内模型。
 
 另外建议装上 **Visual Studio Code**（https://code.visualstudio.com/），方便查看 AI 生成的代码。
+![alt text](imgs/image.png)
 
 ### 3. 模型
 
